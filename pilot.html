@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request a place in the free ServiceKeep pilot for small HVAC businesses.">
+  <title>Request a ServiceKeep Pilot Spot</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/pilot.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">S</span>ServiceKeep</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+      <nav class="nav" aria-label="Main" id="site-navigation">
+        <a href="index.html#benefits">Why ServiceKeep</a>
+        <a href="index.html#services">HVAC services</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="tools.html">Free tools</a>
+        <a class="btn btn-small" href="#pilot-form">Request a spot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container pilot-page">
+    <p class="crumb"><a href="index.html">Home</a> / Pilot program</p>
+    <section class="pilot-intro">
+      <p class="eyebrow">Free pilot for small HVAC shops</p>
+      <h1>Help us build a better way to manage agreements.</h1>
+      <p class="lead">Tell us a little about your shop and how you handle maintenance agreements. We are inviting 3 to 5 small HVAC businesses to try ServiceKeep for free.</p>
+    </section>
+
+    <div class="pilot-layout">
+      <aside class="pilot-info">
+        <p class="eyebrow">What to expect</p>
+        <h2>A short request. A real conversation.</h2>
+        <p>Share how your shop works today. We will review your request and follow up using the email address you provide.</p>
+        <ul>
+          <li>Free while you take part in the pilot</li>
+          <li>Designed for owner-operators and small teams</li>
+          <li>No account is needed to send this request</li>
+        </ul>
+        <p class="pilot-privacy">When you submit, the form sends your details to ServiceKeep through its existing Formspree form. The confirmation opens in a new tab, and this page stays open.</p>
+      </aside>
+
+      <section class="pilot-form-card" aria-labelledby="pilot-heading">
+        <div class="pilot-form-heading">
+          <span class="step-mark" aria-hidden="true">01</span>
+          <div>
+            <h2 id="pilot-heading">Request a pilot spot</h2>
+            <p>All fields marked required need an answer.</p>
+          </div>
+        </div>
+
+        <form class="pilot-form" id="pilot-form" action="https://formspree.io/f/xdezoqnn" method="POST" target="_blank" accept-charset="UTF-8">
+          <input type="hidden" name="_subject" value="New ServiceKeep pilot request">
+
+          <fieldset>
+            <legend>Your details</legend>
+            <div class="pilot-fields">
+              <label for="pilot-name">Your name <span class="required-mark">Required</span>
+                <input id="pilot-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Name">
+              </label>
+              <label for="pilot-shop">Shop name <span class="required-mark">Required</span>
+                <input id="pilot-shop" name="shop" type="text" required minlength="2" maxlength="120" autocomplete="organization" placeholder="Business name">
+              </label>
+              <label for="pilot-email">Email <span class="required-mark">Required</span>
+                <input id="pilot-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@yourbusiness.com">
+              </label>
+              <label for="pilot-team">Technician team size
+                <select id="pilot-team" name="technicians">
+                  <option value="Just me">Just me</option>
+                  <option value="2 to 5">2 to 5</option>
+                  <option value="6 to 10">6 to 10</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your current process</legend>
+            <label for="agreement-management">How do you manage maintenance agreements today? <span class="required-mark">Required</span>
+              <select id="agreement-management" name="agreement_management" required>
+                <option value="" disabled selected>Choose the closest match</option>
+                <option value="Excel / Google Sheets">Excel or Google Sheets</option>
+                <option value="Paper records">Paper records</option>
+                <option value="Existing HVAC software">Existing HVAC software</option>
+                <option value="Manually / Memory">Manually or from memory</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+
+            <label for="biggest-challenge">What is your biggest challenge with maintenance agreements? <span class="required-mark">Required</span>
+              <textarea id="biggest-challenge" name="biggest_challenge" rows="5" minlength="8" maxlength="2000" placeholder="For example: remembering renewals, tracking service visits, or following up with customers." required></textarea>
+            </label>
+          </fieldset>
+
+          <label class="pilot-honeypot" aria-hidden="true">Leave this field empty
+            <input name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </label>
+
+          <button class="btn pilot-submit" type="submit">Send request and open confirmation</button>
+          <p class="pilot-submit-note">Your request opens in a separate tab. Check that tab for Formspree's confirmation before closing this page.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span class="current-year">2026</span> ServiceKeep</span>
+      <span><a href="index.html">Home</a> · <a href="tools.html">Free tools</a> · <a href="mailto:support.servicekeep@gmail.com">support.servicekeep@gmail.com</a> · <a href="pilot.html">Pilot program</a></span>
+    </div>
+  </footer>
+</body>
+</html>
