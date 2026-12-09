@@ -7,16 +7,31 @@ let version = 0;
 function val(id) { return $(id)?.value.trim() || ""; }
 function available(items) { return items.filter(Boolean); }
 function choose(items) { return items[version % items.length]; }
+function daysUntil(value) {
+  if (!value) return null;
+  const [year, month, day] = value.split("-").map(Number);
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((Date.UTC(year, month - 1, day) - today) / 86400000);
+}
+function renewalTiming(date, days) {
+  if (!date) return "The agreement renewal date has not been entered. Confirm it before sending this reminder.";
+  if (days < 0) return `The agreement expired ${Math.abs(days)} days ago, on ${date}. Please contact us to discuss renewing.`;
+  if (days === 0) return `Your maintenance agreement is due to renew today, ${date}.`;
+  if (days === 1) return `Your maintenance agreement is due to renew tomorrow, ${date}.`;
+  return `Your maintenance agreement is due to renew in ${days} days, on ${date}.`;
+}
 function makeRenewal() {
   const name = val("customer") || "there", business = val("business") || "our team";
-  const date = dateLabel(val("expiry")), price = val("agreement-price"), offer = val("offer");
+  const expiry = val("expiry"), date = dateLabel(expiry), days = daysUntil(expiry), price = val("agreement-price"), offer = val("offer");
   const type = val("message-type"), tone = val("tone"), contact = val("contact"), isSms = val("format") === "sms";
   const greeting = tone === "friendly" ? `Hi ${name}!` : `Hello ${name},`;
-  const dated = date ? `Your maintenance agreement is ${type === "expiration" ? "now due to expire" : "scheduled to renew"} on ${date}.` : "Your maintenance agreement is coming up for renewal.";
+  const dated = !date ? "The agreement renewal date has not been entered. Confirm it before sending this reminder." : days < 0 ? `Your maintenance agreement expired ${Math.abs(days)} days ago, on ${date}.` : days === 0 ? `Your maintenance agreement is due for renewal today, ${date}.` : `Your maintenance agreement is scheduled to renew in ${days} days, on ${date}.`;
+  const reminder = renewalTiming(date, days);
   const phrases = {
-    upcoming: ["A quick note to let you know that your maintenance agreement is coming up for renewal.", "Your maintenance agreement is approaching its renewal date."],
-    "30day": ["Your maintenance agreement is due to renew in about 30 days.", "There are about 30 days until your agreement renewal."],
-    "7day": ["Your maintenance agreement is due to renew in about 7 days.", "Your agreement renewal is about a week away."],
+    upcoming: date ? [dated, dated] : ["A quick note to let you know that your maintenance agreement is coming up for renewal.", "Your maintenance agreement is approaching its renewal date."],
+    "30day": [reminder, reminder],
+    "7day": [reminder, reminder],
     expiration: [dated, dated],
     confirmation: ["This is to confirm your maintenance agreement renewal.", "Your maintenance agreement renewal is confirmed."],
     followup: ["I’m following up on the maintenance agreement renewal information we shared.", "Just checking in about the renewal details we sent."]
@@ -24,7 +39,7 @@ function makeRenewal() {
   const opening = choose(phrases[type] || [dated]);
   const facts = available([price ? `Annual price: ${price}.` : "", offer ? `Renewal details: ${offer}.` : ""]);
   const close = type === "confirmation" ? "Please contact us if you have any questions." : tone === "friendly" ? "We’d be glad to help with the next term. Reply or get in touch when you’re ready." : tone === "concise" ? "Reply or contact us to discuss renewal." : "Please reply or contact us if you would like to discuss renewing your agreement.";
-  const body = [opening, type !== "expiration" && date ? `The current agreement ends on ${date}.` : "", ...facts, close].filter(Boolean);
+  const body = [opening, ["confirmation", "followup"].includes(type) && date ? `The agreement's recorded renewal date is ${date}.` : "", ...facts, close].filter(Boolean);
   if (isSms) return `${greeting} ${body.join(" ")} ${contact ? `Contact us: ${contact}.` : ""} — ${business}`.trim();
   return `${type === "confirmation" ? "Subject: Maintenance agreement renewal confirmed" : "Subject: Maintenance agreement renewal"}\n\n${greeting}\n\n${body.join("\n\n")}\n\n${tone === "friendly" ? "Thanks for choosing us," : "Regards,"}\n${business}${contact ? `\n${contact}` : ""}`;
 }

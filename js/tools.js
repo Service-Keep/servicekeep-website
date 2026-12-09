@@ -146,16 +146,36 @@ function initChecklist() {
   const lists = document.querySelectorAll(".list");
   const tabs = document.querySelectorAll(".filters .tab");
 
+  function activate(tab) {
+    tabs.forEach((item) => {
+      const selected = item === tab;
+      item.setAttribute("aria-selected", String(selected));
+      item.tabIndex = selected ? 0 : -1;
+    });
+    lists.forEach((list) => { list.hidden = list.dataset.list !== tab.dataset.list; });
+    progress();
+  }
+
   function progress() {
     const visible = [...lists].find((l) => !l.hidden);
     const boxes = visible.querySelectorAll("input");
     const done = [...boxes].filter((b) => b.checked).length;
     setText("progress", `${done} of ${boxes.length} done`);
   }
-  tabs.forEach((tab) => tab.addEventListener("click", () => {
-    lists.forEach((l) => l.hidden = l.dataset.list !== tab.dataset.list);
-    progress();
-  }));
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activate(tab));
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex = null;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex === null) return;
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      activate(tabs[nextIndex]);
+    });
+  });
   document.addEventListener("change", progress);
   $("print").addEventListener("click", () => window.print());
   progress();

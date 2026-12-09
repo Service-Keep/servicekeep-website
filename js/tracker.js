@@ -5,6 +5,10 @@ const form = $("agreement-form");
 const tbody = $("agreement-rows");
 let records = load();
 let editingId = null;
+const startInput = $("start"), expirationInput = $("expiration");
+function clearExpirationError() { expirationInput.setCustomValidity(""); }
+[startInput, expirationInput].forEach((input) => ["input", "change"].forEach((event) => input.addEventListener(event, clearExpirationError)));
+form.addEventListener("reset", () => expirationInput.setCustomValidity(""));
 function load() { try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(records)); setStatus("Saved in this browser.", "success"); } catch { setStatus("Could not save. Browser storage may be full or disabled.", "error"); } }
 function daysLeft(date) { const [y,m,d] = date.split("-").map(Number); const exp = Date.UTC(y,m-1,d); const now = new Date(); const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()); return Math.floor((exp-today)/86400000); }
@@ -43,8 +47,32 @@ function details(r) {
 function edit(r) { editingId=r.id; for(const id of ["customer","phone","email","agreement-name","start","expiration","value","currency","notes"]) $(id).value = r[{customer:"customer",phone:"phone",email:"email","agreement-name":"name",start:"start",expiration:"expiration",value:"value",currency:"currency",notes:"notes"}[id]] || ""; $("save-agreement").textContent="Save changes"; $("form-heading").textContent="Edit agreement"; form.scrollIntoView({behavior:"smooth",block:"start"}); }
 function mark(id, value) { records=records.map(r=>r.id===id?{...r,manualStatus:value}:r); save(); render(); }
 function resetForm() { editingId=null; form.reset(); $("save-agreement").textContent="Add agreement"; $("form-heading").textContent="Add an agreement"; }
-form.addEventListener("submit", (e) => { e.preventDefault(); if(!form.reportValidity()) return; const data={customer:$("customer").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim(),name:$("agreement-name").value.trim(),start:$("start").value,expiration:$("expiration").value,value:Number($("value").value),currency:$("currency").value,notes:$("notes").value.trim()}; if(data.expiration<data.start){$("expiration").setCustomValidity("Expiration must be on or after the start date.");$("expiration").reportValidity();return;} $("expiration").setCustomValidity("");
-  if(editingId) records=records.map(r=>r.id===editingId?{...r,...data}:r); else records.push({id:globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random()}`,manualStatus:"",...data}); save(); resetForm(); render(); });
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  expirationInput.setCustomValidity("");
+  if (!form.reportValidity()) return;
+  const data = {
+    customer: $("customer").value.trim(),
+    phone: $("phone").value.trim(),
+    email: $("email").value.trim(),
+    name: $("agreement-name").value.trim(),
+    start: startInput.value,
+    expiration: expirationInput.value,
+    value: Number($("value").value),
+    currency: $("currency").value,
+    notes: $("notes").value.trim()
+  };
+  if (data.expiration < data.start) {
+    expirationInput.setCustomValidity("Expiration must be on or after the start date.");
+    expirationInput.reportValidity();
+    return;
+  }
+  if (editingId) records = records.map((record) => record.id === editingId ? { ...record, ...data } : record);
+  else records.push({ id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`, manualStatus: "", ...data });
+  save();
+  resetForm();
+  render();
+});
 $("cancel-edit").addEventListener("click",resetForm);
 $("tracker-search").addEventListener("input",render); $("status-filter").addEventListener("change",render);
 $("delete-all").addEventListener("click",()=>{if(records.length&&confirm("Permanently delete all agreements saved in this browser?")){records=[];save();render();}});

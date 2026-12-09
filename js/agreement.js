@@ -4,10 +4,13 @@ const form=$("agreement-generator-form"), preview=$("agreement-preview");
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function v(id){return $(id).value.trim();}
 function list(text){return text.split(/\n|;/).map(x=>x.trim()).filter(Boolean);}
+const startDateInput=$("start-date"), endDateInput=$("end-date");
+function clearDateError(){endDateInput.setCustomValidity("");}
+[startDateInput,endDateInput].forEach(input=>["input","change"].forEach(event=>input.addEventListener(event,clearDateError)));
 function generate(){
+  endDateInput.setCustomValidity("");
   if(!form.reportValidity())return;
-  $("end-date").setCustomValidity("");
-  if($("end-date").value < $("start-date").value){ $("end-date").setCustomValidity("End date must be on or after the start date."); $("end-date").reportValidity(); return; }
+  if(endDateInput.value < startDateInput.value){ endDateInput.setCustomValidity("End date must be on or after the start date."); endDateInput.reportValidity(); return; }
   const businessName=v("business-name"), businessAddress=v("business-address");
   const businessPhone=v("business-phone"), businessEmail=v("business-email");
   const customerPhone=v("customer-phone"), customerEmail=v("customer-email");

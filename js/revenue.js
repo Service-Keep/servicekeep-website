@@ -23,7 +23,7 @@ function calculate(report = false) {
   $("o-ret").textContent = retained.toLocaleString(undefined, { maximumFractionDigits: 2 });
   $("o-profit").textContent = cost === null ? "Enter annual cost to estimate" : currency(revenue - projected * cost);
   $("o-risk").textContent = currency(risk);
-  const rates = [70, rate, 90];
+  const rates = [Math.max(0, rate - 10), rate, Math.min(100, rate + 10)];
   ["scenario-conservative", "scenario-expected", "scenario-optimistic"].forEach((id, i) => {
     const scenarioRetained = agreements * rates[i] / 100;
     const scenarioRevenue = (scenarioRetained + added) * price;
