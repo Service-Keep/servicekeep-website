@@ -334,6 +334,14 @@ th { background: var(--tint); }
 .scenario-card p { margin: 4px 0; color: var(--muted); }
 .scenario-card strong { display: block; margin-top: 14px; font-size: 1.35rem; }
 .local-storage-note { margin: 24px 0; padding: 16px 18px; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--tint); }
+.tracker-auth { margin: 24px 0; }
+.auth-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.auth-form .row { grid-column: 1 / -1; }
+.auth-form .note { font-size: .8rem; }
+.tracker-auth [hidden], #tracker-content[hidden] { display: none !important; }
+.business-setup { max-width: 420px; margin-top: 12px; }
+.migration-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: var(--tint); color: var(--ink); }
+.migration-notice-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .tracker-dashboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 24px 0; }
 .tracker-dashboard article { display: flex; flex-direction: column; gap: 4px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); }
 .tracker-dashboard span { color: var(--muted); font-size: .9rem; }
@@ -357,11 +365,22 @@ th { background: var(--tint); }
 .signature-grid i { display: block; height: 46px; margin-top: 26px; border-bottom: 1px solid #333; }
 .signature-grid small { margin-top: 8px; }
 .tool-page .panel > .full { display: block; margin: 14px 0; }
+.guides-stack { display: grid; gap: 24px; margin: 24px 0; }
+.guide-article h3 { margin-top: 24px; }
+.guide-article ul, .guide-article ol { padding-left: 22px; }
+.guide-article li { margin-bottom: 6px; }
+.guide-script { margin: 14px 0; padding: 16px 18px; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--tint); font-size: .98rem; }
+.guide-kv { grid-template-columns: 1fr; }
+.guide-kv dt { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.guide-kv dd { font-weight: 400; font-size: .95rem; color: var(--muted); }
+.guide-next { margin-top: 20px; }
 @media (max-width: 860px) {
   .tool-grid { grid-template-columns: repeat(2, 1fr); }
   .scenario-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  .auth-form { grid-template-columns: 1fr; }
+  .auth-form .row { grid-column: auto; }
   .tool-grid { grid-template-columns: 1fr; }
   .tracker-dashboard { grid-template-columns: repeat(2, 1fr); }
   .agreement-preview { padding: 24px 18px; }

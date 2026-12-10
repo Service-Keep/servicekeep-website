@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HVAC Agreement Renewal Rate Calculator | ServiceKeep</title>
+  <meta name="description" content="Measure your HVAC maintenance agreement renewal rate, churn, lost revenue, and the value of improving retention.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/renewal-rate.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">S</span>ServiceKeep</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+      <nav class="nav" aria-label="Main" id="site-navigation">
+        <a href="index.html#benefits">Why ServiceKeep</a>
+        <a href="index.html#services">HVAC services</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="tools.html" aria-current="page">Free tools</a>
+        <a class="btn btn-small" href="pilot.html" target="_blank" rel="noopener">Join the pilot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tool-page">
+    <p class="crumb"><a href="index.html">Home</a> / <a href="tools.html">Tools</a> / Renewal rate calculator</p>
+    <h1>Agreement Renewal Rate Calculator</h1>
+    <p class="lead">Measure how many maintenance agreements renew, what lapsed plans cost you, and what a higher renewal rate is worth.</p>
+
+    <div class="tool-layout">
+      <form id="renewal-rate-form" class="panel" novalidate>
+        <h2>Your renewal numbers</h2>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-grid">
+          <label>Agreements due for renewal<input id="due" type="number" min="0" step="1" required value="100"></label>
+          <label>Agreements renewed<input id="renewed" type="number" min="0" step="1" required value="80"></label>
+          <label>New agreements added (optional)<input id="added" type="number" min="0" step="1" value="10"></label>
+          <label>Average annual agreement price<input id="price" type="number" min="0" step="0.01" required value="200"></label>
+          <label>Currency<select id="cur"><option>USD</option><option>GBP</option><option>CAD</option><option>AUD</option></select></label>
+        </div>
+        <p class="note">Currency changes the displayed symbol and formatting only. It does not convert amounts or apply exchange rates.</p>
+        <button class="btn" type="submit">Calculate renewal rate</button>
+        <button class="btn btn-ghost" type="reset">Reset</button>
+      </form>
+
+      <section class="result" aria-live="polite">
+        <h2>Renewal rate</h2>
+        <p class="big" id="r-rate"></p>
+        <dl class="kv">
+          <div><dt>Agreements lost (churn)</dt><dd id="r-lost"></dd></div>
+          <div><dt>Churn rate</dt><dd id="r-churn"></dd></div>
+          <div><dt>Retained annual revenue</dt><dd id="r-retained-rev"></dd></div>
+          <div><dt>Lost annual revenue</dt><dd id="r-lost-rev"></dd></div>
+          <div><dt>Total active after new sales</dt><dd id="r-ending"></dd></div>
+          <div><dt>Net agreement change</dt><dd id="r-net"></dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>What improving renewal rate is worth</h2>
+      <p class="note">Compares your current renewal rate against +5 and +10 percentage point targets on the same agreements due.</p>
+      <div class="scenario-grid">
+        <article id="rate-current" class="scenario-card">
+          <h3>Current rate</h3>
+          <p class="scenario-rate"></p>
+          <p class="scenario-count"></p>
+          <strong class="scenario-revenue"></strong>
+        </article>
+        <article id="rate-plus5" class="scenario-card">
+          <h3>+5% improvement</h3>
+          <p class="scenario-rate"></p>
+          <p class="scenario-count"></p>
+          <strong class="scenario-revenue"></strong>
+        </article>
+        <article id="rate-plus10" class="scenario-card">
+          <h3>+10% improvement</h3>
+          <p class="scenario-rate"></p>
+          <p class="scenario-count"></p>
+          <strong class="scenario-revenue"></strong>
+        </article>
+      </div>
+    </section>
+
+    <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
+
+    <section class="cta-box reveal">
+      <h2>See renewal totals without spreadsheets.</h2>
+      <p>Track active, expiring, and renewed agreements in ServiceKeep, or join the pilot for small HVAC shops.</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a class="btn" href="pilot.html" target="_blank" rel="noopener">Join the free pilot</a>
+        <a class="btn btn-ghost" href="renewal-tracker.html">Open Renewal Tracker</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span class="current-year">2026</span> ServiceKeep</span>
+      <span><a href="index.html">Home</a> · <a href="tools.html">Free tools</a> · <a href="mailto:support.servicekeep@gmail.com">support.servicekeep@gmail.com</a> · <a href="pilot.html">Pilot program</a></span>
+    </div>
+  </footer>
+</body>
+</html>
